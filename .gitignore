@@ -1,0 +1,19 @@
+# ─── Backend ─────────────────────────────────────────────────────
+backend/target/
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/.idea/
+*.iml
+
+# ─── Frontend ────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/.env
+
+# ─── General ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log

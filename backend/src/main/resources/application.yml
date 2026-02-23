@@ -1,0 +1,30 @@
+server:
+  port: 8091
+
+spring:
+  application:
+    name: evaluacion-backend
+  jackson:
+    default-property-inclusion: non_null
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Configuración de Camunda 8.8 (contenedor unificado "orchestration")
+#
+# docker ps muestra:
+#   orchestration  0.0.0.0:26500->26500/tcp   <- Zeebe gRPC (iniciar proceso)
+#                  0.0.0.0:8088->8080/tcp      <- Zeebe REST + Tasklist + Operate
+# ─────────────────────────────────────────────────────────────────────────────
+camunda:
+  zeebe:
+    grpc-address: localhost:26500
+    rest-address: http://localhost:8088   # <- REQUERIDO para asignar/completar tareas
+  tasklist:
+    base-url: http://localhost:8088
+  auth:
+    username: demo
+    password: demo
+
+logging:
+  level:
+    cl.supereduc: DEBUG
+    io.camunda.zeebe: WARN
